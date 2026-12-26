@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In allestimento | NOVA</title>
+<meta name="claude:search" content="Pagina provvisoria del sito del museo NOVA per le sezioni non ancora pronte.">
+<meta name="description" content="Pagina provvisoria del sito del museo NOVA per le sezioni non ancora pronte.">
+<meta name="theme-color" content="#d077af">
+<link rel="icon" href="assets/img/logo-nova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/animazioni.css">
+<script src="assets/js/animazioni.js"></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <a class="logo" href="index.html" aria-label="Nova, pagina iniziale"><svg viewBox="100 105 1140 685" fill="none" stroke="currentColor" stroke-width="37" stroke-linecap="round"><path pathLength="1" d="M129 584V135"/><path pathLength="1" d="M129 319A184 184 0 0 1 497 319V575A186 186 0 0 0 869 583"/><circle pathLength="1" cx="683" cy="582" r="117"/><path pathLength="1" d="M889 513L1211 134"/><path pathLength="1" d="M1118 413H1212"/></svg></a>
+  <nav class="menu" id="menu" aria-label="Principale">
+    <a href="index.html">Home</a>
+    <a href="index.html#esplora">Mostre</a>
+    <a href="in-allestimento.html#shop">Shop</a>
+    <a href="#contatti">Contatti</a>
+    <div class="menu-azioni">
+      <a href="prenota.html"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20 20 4l3 3a3 3 0 0 0 4 4l1 1-16 16-1-1a3 3 0 0 0-4-4Z"/><path d="m15 9 8 8" stroke-dasharray="2 3"/></svg>Biglietti</a>
+      <a href="in-allestimento.html#area-personale"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5.5"/><path d="M8 28v-4a8 8 0 0 1 16 0v4Z"/></svg>Area personale</a>
+      <button type="button" data-cerca><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5"/><path d="m20.500 20.500 7 7"/></svg>Cerca</button>
+    </div>
+  </nav>
+  <div class="strumenti">
+    <a class="luogo" href="#contatti" aria-label="Dove siamo"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C10 20 8 16 8 12a8 8 0 0 1 16 0c0 4-2 8-8 16Z"/><circle cx="16" cy="12" r="3"/></svg></a>
+    <a href="prenota.html" aria-label="Biglietti"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20 20 4l3 3a3 3 0 0 0 4 4l1 1-16 16-1-1a3 3 0 0 0-4-4Z"/><path d="m15 9 8 8" stroke-dasharray="2 3"/></svg></a>
+    <a href="in-allestimento.html#area-personale" aria-label="Area personale"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5.5"/><path d="M8 28v-4a8 8 0 0 1 16 0v4Z"/></svg></a>
+    <button type="button" data-cerca aria-label="Cerca"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5"/><path d="m20.500 20.500 7 7"/></svg></button>
+    <span class="lingua" aria-label="Lingua: italiano">IT</span>
+    <button type="button" class="apri-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10h22M5 16h22M5 22h22"/></svg></button>
+  </div>
+</header>
+
+<main id="contenuto" class="allestimento">
+  <p class="soprattitolo" id="sezione">NOVA</p>
+  <h1 class="display">Questa sala è in allestimento</h1>
+  <p>La pagina arriverà presto. Intanto puoi prenotare la visita alla mostra in corso.</p>
+  <a class="bottone" href="prenota.html">Prenota la visita</a>
+</main>
+<div class="coda">
+  <footer class="piede" id="contatti">
+    <svg class="segno" viewBox="0 0 880 1320" fill="none" stroke-width="37" stroke-linecap="round" aria-hidden="true"><g transform="translate(880) rotate(90)"><path pathLength="1" d="M129 584V135"/><path pathLength="1" d="M129 319A184 184 0 0 1 497 319V575A186 186 0 0 0 869 583"/><circle pathLength="1" cx="683" cy="582" r="117"/><path pathLength="1" d="M889 513L1211 134"/><path pathLength="1" d="M1118 413H1212"/></g></svg>
+    <div class="contenuto">
+      <p class="soprattitolo">Resta aggiornato</p>
+      <h2 class="display">Nuove mostre, prima di tutti.</h2>
+      <p class="guida">Iscriviti alla newsletter di Nova: anteprime delle mostre, eventi speciali e visite guidate.</p>
+      <form class="iscrizione" id="newsletter" novalidate>
+        <label class="solo-lettori" for="email">La tua email</label>
+        <input id="email" name="email" type="email" placeholder="La tua email" autocomplete="email" required>
+        <button class="bottone" type="submit">Iscriviti</button>
+      </form>
+      <p class="esito" role="status"></p>
+      <p class="piccolo">Puoi disiscriverti in qualsiasi momento. Leggi la nostra <a href="in-allestimento.html#privacy">informativa privacy</a>.</p>
+      <div class="colonne">
+        <div><h2>Museo</h2><ul>
+          <li><a href="in-allestimento.html#chi-siamo">Chi siamo</a></li>
+          <li><a href="in-allestimento.html#mission">Mission e vision</a></li>
+          <li><a href="in-allestimento.html#lavora-con-noi">Lavora con noi</a></li></ul></div>
+        <div><h2>Visita</h2><ul>
+          <li><a href="prenota.html">Orari e prezzi</a></li>
+          <li><a href="in-allestimento.html#visite-guidate">Visite guidate</a></li>
+          <li><a href="in-allestimento.html#accessibilita">Accessibilità</a></li></ul></div>
+        <!-- DA COMPLETARE: telefono ed email sono segnaposto -->
+        <div><h2>Contatti</h2><ul>
+          <li><a href="tel:+390200000000">02 0000 0000</a></li>
+          <li><a href="mailto:info@nova.example">info@nova.example</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=Milano">Via delle Arti 15, Milano</a></li></ul></div>
+      </div>
+      <!-- DA COMPLETARE: indirizzi dei profili social -->
+      <div class="social">
+        <a href="in-allestimento.html#social" aria-label="Instagram"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><circle cx="16" cy="16" r="5"/><path d="M22 10h.01"/></svg></a>
+        <a href="in-allestimento.html#social" aria-label="Facebook"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M21 11h-2a2 2 0 0 0-2 2v14M13.500 18H21"/></svg></a>
+        <a href="in-allestimento.html#social" aria-label="X"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6l20 20M26 6 6 26"/></svg></a>
+      </div>
+      <p class="firma">© 2026 NOVA, Museo d'Arte Contemporanea. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+</div>
+
+<dialog class="finestra" id="cerca" aria-labelledby="cerca-titolo">
+  <h2 id="cerca-titolo">Cerca nel sito</h2>
+  <label class="solo-lettori" for="cerca-testo">Cosa cerchi?</label>
+  <input id="cerca-testo" type="search" placeholder="Mostre, biglietti, orari" autocomplete="off">
+  <ul id="cerca-risultati"></ul>
+  <button class="bottone chiudi" type="button">Chiudi</button>
+</dialog>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

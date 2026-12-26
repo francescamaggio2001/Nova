@@ -1,0 +1,90 @@
+/* Animazioni del sito NOVA.
+   Valgono solo se animazioni.js ha messo la classe "anima" su <html>:
+   senza JavaScript, o con "riduci movimento" attivo, il sito resta fermo e completo. */
+
+:root {
+  --molla: cubic-bezier(.16, 1, .3, 1);
+  --rimbalzo: cubic-bezier(.34, 1.56, .64, 1);
+  --durata: .95s;
+}
+
+/* Entrate: l'elemento è nascosto finché non arriva sullo schermo (classe "visto");
+   quando esce del tutto torna nascosto, e al passaggio dopo si anima di nuovo.
+   --verso vale 1 scendendo e -1 risalendo. */
+.anima [data-entra]:not(.visto) { opacity: 0; }
+.anima .visto[data-entra="su"] { animation: da-sotto var(--durata) var(--molla) var(--ritardo, 0s) backwards; }
+.anima .visto[data-entra="sinistra"] { animation: da-sinistra var(--durata) var(--molla) var(--ritardo, 0s) backwards; }
+.anima .visto[data-entra="destra"] { animation: da-destra var(--durata) var(--molla) var(--ritardo, 0s) backwards; }
+.anima .visto[data-entra="riquadro"] { animation: riquadro 1.1s var(--molla) var(--ritardo, 0s) backwards; }
+.anima .visto[data-entra="scatto"] { animation: scatto .6s var(--rimbalzo) var(--ritardo, 0s) backwards; }
+.anima .visto[data-entra="uomo"] { animation: uomo 1.5s var(--molla) .1s backwards; }
+
+@keyframes da-sotto { from { opacity: 0; transform: translateY(calc(48px * var(--verso, 1))); } }
+@keyframes da-sinistra { from { opacity: 0; transform: translateX(-70px); } }
+@keyframes da-destra { from { opacity: 0; transform: translateX(70px); } }
+@keyframes riquadro { from { opacity: 0; transform: translateY(calc(90px * var(--verso, 1))) rotate(2.5deg) scale(.94); } }
+@keyframes scatto { from { opacity: 0; transform: scale(.6); } }
+@keyframes uomo { from { opacity: 0; transform: translateX(-38%); } }
+
+/* Titoli: ogni parola sale da dietro una linea */
+.anima [data-entra="parole"]:not(.visto) { opacity: 1; }
+.parola { display: inline-block; clip-path: inset(-.25em -.12em -.14em); }
+.parola > span { display: inline-block; }
+.anima [data-entra="parole"]:not(.visto) .parola > span { transform: translateY(135%); }
+.anima .visto[data-entra="parole"] .parola > span { animation: parola 1.15s var(--molla) calc(var(--ritardo, 0s) + var(--n) * .09s) backwards; }
+@keyframes parola { from { transform: translateY(calc(135% * var(--verso, 1))); } }
+
+/* Linee verticali dentro i riquadri */
+.anima .visto.scheda::before, .anima .visto > a::before { animation: linea-giu .8s var(--molla) calc(var(--ritardo, 0s) + .35s) backwards; transform-origin: top; }
+@keyframes linea-giu { from { transform: scaleY(0); } }
+@keyframes linea-lato { from { transform: scaleX(0); } }
+
+/* Quattro percorsi: si disegna la croce, poi entrano i testi */
+.anima [data-entra="percorso"]:not(.visto) { opacity: 1; }
+.anima [data-entra="percorso"]:not(.visto)::before { transform: scaleY(0); }
+.anima [data-entra="percorso"]:not(.visto)::after { transform: scaleX(0); }
+.anima [data-entra="percorso"]:not(.visto) a > * { opacity: 0; }
+.percorsi li:nth-child(-n+2)::before { transform-origin: bottom; }
+.percorsi li:nth-child(n+3)::before { transform-origin: top; }
+.percorsi li:nth-child(odd)::after { transform-origin: right; }
+.percorsi li:nth-child(even)::after { transform-origin: left; }
+.anima .visto[data-entra="percorso"]::before { animation: linea-giu 1.2s var(--molla) backwards; }
+.anima .visto[data-entra="percorso"]::after { animation: linea-lato 1.2s var(--molla) backwards; }
+.anima .visto[data-entra="percorso"] a > * { animation: da-sotto .9s var(--molla) calc(var(--ritardo, 0s) + .25s + var(--i, 0) * .1s) backwards; }
+.percorsi a > :nth-child(2) { --i: 1; }
+.percorsi a > :nth-child(3) { --i: 2; }
+.anima .visto[data-entra="percorso"] .freccia { animation: freccia .8s var(--rimbalzo) calc(var(--ritardo, 0s) + .6s) backwards; }
+@keyframes freccia { from { opacity: 0; transform: rotate(-135deg) scale(.4); } }
+.freccia .icona { transition: translate .3s var(--molla); }
+.percorsi a:hover .freccia .icona { translate: 4px 4px; }
+
+/* Manifesto: la lampada si accende quando la sezione arriva sullo schermo */
+.anima .manifesto::before { content: ""; position: absolute; inset: 0; background: #000; opacity: .86; }
+.anima .manifesto.accesa::before { opacity: 0; animation: lampada 1.6s linear; }
+@keyframes lampada { 0% { opacity: .86; } 12% { opacity: .35; } 26% { opacity: .78; } 60%, 100% { opacity: 0; } }
+
+/* Articoli: la foto si scopre dal basso */
+.anima [data-entra="riquadro"]:not(.visto) .foto { clip-path: inset(100% 0 0 0 round 8px); }
+.anima .visto[data-entra="riquadro"] .foto { animation: scopri 1.2s var(--molla) calc(var(--ritardo, 0s) + .3s) backwards; }
+@keyframes scopri { from { clip-path: inset(100% 0 0 0 round 8px); } to { clip-path: inset(0 round 8px); } }
+
+/* Riquadri cliccabili e pulsanti */
+.articoli a { transition: translate .35s var(--molla), box-shadow .35s; }
+.articoli a:hover { translate: 0 -8px; box-shadow: 0 18px 30px rgb(60 15 45 / .28); }
+.bottone { transition: background-color .2s, color .2s, scale .25s var(--molla); }
+.bottone:active { scale: .96; }
+
+/* Pittogramma: in testata si disegna all'apertura, in fondo segue lo scorrimento */
+.anima .logo svg > * { stroke-dasharray: 1 1.2; animation: disegna .7s ease-out calc(.15s + var(--i, 0) * .22s) backwards; }
+.logo svg > :nth-child(2) { --i: 1; }
+.logo svg > :nth-child(3) { --i: 2; }
+.logo svg > :nth-child(4) { --i: 3; }
+.logo svg > :nth-child(5) { --i: 4; }
+@keyframes disegna { from { stroke-dashoffset: 1.05; opacity: 0; } 5% { opacity: 1; } }
+
+/* Domande frequenti: la risposta si apre scorrendo */
+@supports (interpolate-size: allow-keywords) {
+  .anima { interpolate-size: allow-keywords; }
+  .anima .domande details::details-content { height: 0; overflow: clip; transition: height .4s var(--molla), content-visibility .4s allow-discrete; }
+  .anima .domande details[open]::details-content { height: auto; }
+}
