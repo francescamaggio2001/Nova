@@ -90,7 +90,7 @@ button, input { font: inherit; color: inherit; }
 .menu a { padding-block: 12px; font-weight: 300; text-transform: uppercase; text-decoration: none; }
 .menu a:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .menu-azioni { display: none; }
-.strumenti { display: flex; align-items: center; margin-left: auto; font-weight: 700; }
+.strumenti { display: flex; align-items: center; margin-left: auto; font-weight: 300; }
 .strumenti > a, .strumenti > button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
 .strumenti > a:hover, .strumenti > button:hover { background: rgb(0 0 0 / .12); }
 .strumenti .lingua { padding-left: 8px; }
