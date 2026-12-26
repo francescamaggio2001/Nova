@@ -87,7 +87,7 @@ button, input { font: inherit; color: inherit; }
 }
 .testata .logo svg { width: clamp(68px, calc(var(--w) * .066), 100px); height: auto; }
 .menu { display: flex; gap: clamp(18px, 2.4vw, 38px); }
-.menu a { padding-block: 12px; font-weight: 700; text-transform: uppercase; text-decoration: none; }
+.menu a { padding-block: 12px; font-weight: 600; text-transform: uppercase; text-decoration: none; }
 .menu a:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .menu-azioni { display: none; }
 .strumenti { display: flex; align-items: center; margin-left: auto; font-weight: 700; }
@@ -284,7 +284,7 @@ button, input { font: inherit; color: inherit; }
   .menu.aperto { animation: menu-giu .35s cubic-bezier(.16, 1, .3, 1); }
   @keyframes menu-giu { from { opacity: 0; transform: translateY(-14px); } }
   .menu-azioni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 18px; }
-  .menu-azioni a, .menu-azioni button { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 12px 4px; border: 0; background: none; font-size: 15px; font-weight: 700; line-height: 1.2; text-align: center; text-transform: none; cursor: pointer; }
+  .menu-azioni a, .menu-azioni button { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 12px 4px; border: 0; background: none; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; text-transform: none; cursor: pointer; }
   .menu-azioni .icona { width: 30px; height: 30px; }
 
   .hero { height: calc(250vw + 68px); text-align: left; }
